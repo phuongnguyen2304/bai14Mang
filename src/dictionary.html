@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Từ điển Anh - Việt</title>
+</head>
+<body>
+<h2>Từ điển Anh - Việt</h2>
+<input type="text" id="englishWord" placeholder="Nhập từ tiếng Anh">
+<button onclick="translateWord()">Tra cứu</button>
+<h3 id="result"></h3>
+<script>
+    // mảng tiếng anh
+    let english = [
+        "hello",
+        "goodbye",
+        "book",
+        "computer",
+        "student",
+        "teacher",
+        "school",
+        "apple",
+        "dog",
+        "cat"
+    ];
+    // mảng tiếng việt tương xứng
+    let vietnamese = [
+        "xin chào",
+        "tạm biệt",
+        "quyển sách",
+        "máy tính",
+        "học sinh",
+        "giáo viên",
+        "trường học",
+        "quả táo",
+        "con chó",
+        "con mèo"
+    ];
+
+    function translateWord() {
+        let input = document.getElementById("englishWord").value.toLowerCase();
+        let result = document.getElementById("result");
+        let found = false;
+
+        for (let i = 0; i < english.length; i++) {
+            if (input === english[i]) {
+                result.innerHTML = "Nghĩa tiếng Việt: <b>" + vietnamese[i] + "</b>";
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            result.innerHTML = "Không tìm thấy";
+        }
+    }
+</script>
+</body>
+</html>
